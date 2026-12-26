@@ -1,0 +1,6 @@
+name = "cc-report-lean"
+version = "0.1.0"
+defaultTargets = ["CCReport"]
+
+[[lean_lib]]
+name = "CCReport"

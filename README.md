@@ -1,0 +1,50 @@
+# Monotonic Subsequences in a Data Stream — Lean 4 Formalization
+
+Zero-dependency Lean 4 (`v4.23.0`) formalization of all theoretical results in:
+
+> **Counting monotonic subsequences in a data stream**  
+> Ashish Bora, Abhishek Sinha, Harshal Priyadarshi  
+> Paper (patched version incorporating the audit fixes below): [report.pdf](https://ashishbora.github.io/assets/projects/cc/report.pdf)
+
+## Build & Verification
+
+```bash
+lake build
+lake env lean Statements.lean
+```
+
+All proofs compile with **0 errors, 0 warnings, 0 `sorry`s**, and **standard axioms only** (subsets of `[propext, Classical.choice, Quot.sound]`; zero `Lean.ofReduceBool` / `Lean.trustCompiler`).
+
+## Paper-to-Lean Mapping
+
+| Paper Section / Result | Lean Declaration | Module | Status |
+|---|---|---|---|
+| **Sec 1–2**: $`k`$-dec-count, inversions ($`2`$-dec), $`3`$-dec | `decCount`, `invCount`, `dec3Count` | `CCReport/Defs.lean` | Unconditional |
+| **App 7.1**: Exact sorted-stream inversion identity $`N_1 + N_2 + |x \cap y| = |x||y|`$ | `invCount_disjointness_exact` | `CCReport/Disjointness.lean` | Unconditional |
+| **App 7.1**: Disjointness iff $`\binom{|x|+|y|}{2}`$ identity | `disjoint_iff_invCount_identity` | `CCReport/Disjointness.lean` | Unconditional |
+| **Thm 2.1 (Deterministic)**: $`\min(\lfloor t/2\rfloor, \lfloor n/2\rfloor) \le 2M`$ ($`\Omega(n)`$ space) | `theorem_2_1_deterministic` | `CCReport/Disjointness.lean` | Unconditional (via $`2^k`$ fooling set) |
+| **App 7.1**: Zero-error randomized reduction $`R_0(\mathrm{DISJ}^n_k) \le 2M + \lfloor\log_2(k^2)\rfloor + 1`$ | `streamingToDisjProtocol` | `CCReport/Disjointness.lean` | Unconditional |
+| **Thm 2.1 (Randomized)**: $`\Omega(n)`$ space lower bound for exact 2-dec-count | `theorem_2_1_randomized` | `CCReport/Disjointness.lean` | Bridge hypothesis: Håstad–Wigderson [8] |
+| **App 7.2**: Exact binomial inversion on $`\mathbb{Z}`$ | `binomial_inversion` | `CCReport/KDecLowerBound.lean` | Unconditional |
+| **App 7.2**: Appending decreasing tail expansion | `decCount_append_descTail` | `CCReport/KDecLowerBound.lean` | Unconditional |
+| **App 7.2 ($`k=3`$)**: $`\mathrm{dec}_3(S \mathbin{+\!+} [0]) = \mathrm{dec}_3(S) + \mathrm{inv}(S)`$ | `appendix_7_2_k3` | `CCReport/KDecLowerBound.lean` | Unconditional |
+| **App 7.2 (All $`k \ge 2`$)**: Recovering $`\mathrm{inv}(S)`$ via order-$`(k-2)`$ finite differences | `invCount_via_kDec` | `CCReport/KDecLowerBound.lean` | Unconditional (repairs paper's $`k \ge 4`$ gap) |
+| **Thm 2.2 (Deterministic, all $`k \ge 2`$)**: $`\Omega(n)`$ space lower bound for exact $`k`$-dec-count | `theorem_2_2_deterministic` | `CCReport/KDecLowerBound.lean` | Unconditional |
+| **Thm 2.2 (Randomized, all $`k \ge 2`$)**: Reduction & $`\Omega(n)`$ lower bound | `kDecToInvZeroErr`, `theorem_2_2_randomized` | `CCReport/KDecLowerBound.lean` | Bridge hypothesis: Håstad–Wigderson [8] |
+| **Sec 4.1**: Diaconis–Graham Theorem $`K(\sigma, \tau) \le F(\sigma, \tau) \le 2K(\sigma, \tau)`$ | `diaconis_graham` | `CCReport/MetricsAndApprox.lean` | Unconditional (proved from scratch) |
+| **Sec 4.1 / 6.1**: Metric properties of $`F`$ and $`K`$ | `footrule_eq_zero_iff`, `footrule_triangle`, `kendallTau_eq_zero_iff` | `CCReport/MetricsAndApprox.lean` | Unconditional |
+| **Sec 4**: Exact global + local bucket decomposition of inversions | `permInversions_eq_global_add_local` | `CCReport/MetricsAndApprox.lean` | Unconditional |
+| **Sec 4**: Exactness of right-bucket streaming global counter | `globalInv_eq_right_bucket_stream_sum` | `CCReport/MetricsAndApprox.lean` | Unconditional (fixes "left" typo) |
+| **Sec 4.2**: Sliding-window buffer $`(1-\epsilon)`$-approximation bound $`(c-1)\cdot\mathrm{missed} \le 4K(\sigma)`$ | `approxInv_add_missed`, `approxInv_le_permInversions`, `missedLocalInv_bound` | `CCReport/MetricsAndApprox.lean` | Unconditional |
+| **Sec 5**: 4-way bucket classification of $`K_3(\sigma)`$ | `permK3_four_way_partition` | `CCReport/K3Analysis.lean` | Unconditional |
+| **Sec 5.2**: Recursive bucket counting $`\Omega(n)`$ space lower bound | `recursive_counting_omega_n` | `CCReport/K3Analysis.lean` | Unconditional |
+| **Sec 5.3**: Counterexample $`\sigma_m = (m+1,\dots,2m,1,\dots,m)`$ with $`K_3=0, K=m^2, F=2m^2`$ | `halfShiftPerm_k3_zero`, `halfShiftPerm_inversions`, `halfShiftPerm_footrule` | `CCReport/K3Analysis.lean` | Unconditional |
+| **Sec 5.4**: "Zero or Not" $`O(k \log n)`$-space deterministic DP algorithm & correctness | `zeroOrNotRun_invariant`, `zeroOrNot_correct` | `CCReport/K3Analysis.lean` | Unconditional |
+| **Sec 6.1**: $`K_3`$ is not a metric (via adjacent transposition $`(2,1,3,\dots,n)`$) | `swap01Perm_ne_id`, `swap01Perm_k3_zero`, `k3Count_not_metric` | `CCReport/K3Analysis.lean` | Unconditional |
+| **Sec 6.2**: $`K_3(\sigma, \tau) \le n \cdot K(\sigma, \tau)`$ and no multiplicative lower bound | `k3Count_le_n_mul_kendallTau`, `no_multiplicative_bound_K_by_K3` | `CCReport/K3Analysis.lean` | Unconditional |
+
+## Mathematical Audit Findings (Repaired in Lean & Patched Report)
+
+1. **Appendix 7.2 ($`k \ge 4`$ gap):** The original report proves the reduction only for $`k = 3`$ (appending one $`0`$ and subtracting) and states that larger $`k`$ "follows along similar lines." Appending $`k-2`$ decreasing elements actually yields $`\sum_{j=0}^{k-2} \binom{k-2}{j} \mathrm{dec}_{k-j}(S)`$, mixing intermediate counts for $`k \ge 4`$. We repair this rigorously via exact binomial inversion (`binomial_inversion`, `invCount_via_kDec`), proving Theorem 2.2 for all $`k \ge 2`$.
+2. **Appendix 7.1 (odd $`t`$ & prose direction slip):** The original proof writes $`t/2`$ as if $`t`$ were always even, and its prose swaps "smaller" and "greater" when explaining $`N_1 + \binom{|x|}{2}`$ (though the displayed identity is correct). Our formalization handles arbitrary even/odd $`t`$ via padding with $`n-1`$ (which preserves `decCount k` for all $`k \ge 2`$) and proves the stronger exact identity `invCount_disjointness_exact`.
+3. **Section 4 (bucket direction typo):** Page 3 originally instructed adding counts from buckets "to the **left** of $`d`$" when updating the global inversion counter. Earlier elements forming inversions with $`p`$ are strictly greater than $`p`$, hence lie in buckets to the **right** ($`d' > d`$). `globalInv_eq_right_bucket_stream_sum` formalizes and proves the corrected right-bucket sum.

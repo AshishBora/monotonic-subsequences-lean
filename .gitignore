@@ -1,0 +1,9 @@
+.lake/
+lake-manifest.json
+report_patched.*
+OPEN_PROBLEMS_SURVEY.md
+*.aux
+*.log
+*.out
+*.pdf
+.DS_Store
