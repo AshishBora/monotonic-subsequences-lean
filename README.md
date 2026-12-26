@@ -42,6 +42,12 @@ All proofs compile with **0 errors, 0 warnings, 0 `sorry`s**, and **standard axi
 | **Sec 5.4**: "Zero or Not" $`O(k \log n)`$-space deterministic DP algorithm & correctness | `zeroOrNotRun_invariant`, `zeroOrNot_correct` | `CCReport/K3Analysis.lean` | Unconditional |
 | **Sec 6.1**: $`K_3`$ is not a metric (via adjacent transposition $`(2,1,3,\dots,n)`$) | `swap01Perm_ne_id`, `swap01Perm_k3_zero`, `k3Count_not_metric` | `CCReport/K3Analysis.lean` | Unconditional |
 | **Sec 6.2**: $`K_3(\sigma, \tau) \le n \cdot K(\sigma, \tau)`$ and no multiplicative lower bound | `k3Count_le_n_mul_kendallTau`, `no_multiplicative_bound_K_by_K3` | `CCReport/K3Analysis.lean` | Unconditional |
+| **New (Track 1)**: Sharp upper bound $`K_3(\sigma) \le (n-2) K(\sigma, \tau)`$ for all $`\tau \in \mathcal{A}_{321}`$ | `permK3_le_n_sub_two_mul_kendallTau`, `permK3_le_n_sub_two_mul_footrule` | `CCReport/DiaconisGraham3.lean` | Unconditional |
+| **New (Track 1)**: Tightness of $`n-2`$ via $`\rho_m = (2,\dots,m+1,1,0)`$ ($`K_3=n-2, d_K=1, d_F=2`$) | `rhoPerm_k3`, `rhoPerm_kendallTau_near`, `rhoPerm_footrule_near` | `CCReport/DiaconisGraham3.lean` | Unconditional |
+| **New (Track 1)**: Linear impossibility of Diaconis–Graham for $`K_3`$ via $`\sigma_m`$ ($`K_3=1, d_F \ge m+2, 2 d_K \ge m+2`$) | `sigmaPerm_k3_eq_one`, `sigmaPerm_footrule_lower_bound`, `sigmaPerm_kendallTau_lower_bound`, `no_diaconis_graham_for_k3` | `CCReport/DiaconisGraham3.lean` | Unconditional |
+| **New (Track 2)**: Block-stream query identity & exact geometric tail bound | `dec3Count_append_query`, `blockStream_dec3_zero`, `blockStream_query`, `geoSpec_tail_lt` | `CCReport/ApproxLowerBound.lean` | Unconditional |
+| **New (Track 2)**: Deterministic 1-pass $`(1+\frac{1}{2B})`$-approx lower bound $`M \ge B \cdot L = \Omega(\frac{1}{\epsilon}\log(\epsilon n))`$ | `approx_3dec_deterministic_lower_bound` | `CCReport/ApproxLowerBound.lean` | Unconditional |
+| **New (Track 2)**: 1-way Augmented Index reduction & randomized $`\Omega(\frac{1}{\epsilon}\log(\epsilon n))`$ bound | `approx3DecToAugIndex`, `approx_3dec_randomized_lower_bound` | `CCReport/ApproxLowerBound.lean` | Bridge: 1-way AugIndex |
 
 ## Mathematical Audit Findings (Repaired in Lean & Patched Report)
 

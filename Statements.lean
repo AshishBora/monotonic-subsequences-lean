@@ -57,6 +57,29 @@ open CCReport
 #check @k3Count_le_n_mul_kendallTau
 #check @no_multiplicative_bound_K_by_K3
 
+-- Track 1 (RES-CC-DG3): Higher-Order Diaconis–Graham Bounds via Distance to A_321
+#check @permK3_le_n_sub_two_mul_kendallTau
+#check @permK3_le_n_sub_two_mul_footrule
+#check @rhoNear_k3_zero
+#check @rhoPerm_k3
+#check @rhoPerm_kendallTau_near
+#check @rhoPerm_footrule_near
+#check @sigmaPerm_k3_eq_one
+#check @sigmaPerm_footrule_lower_bound
+#check @sigmaPerm_kendallTau_lower_bound
+#check @no_diaconis_graham_for_k3
+
+-- Track 2 (RES-CC-3DEC-APPROX): Ω((1/ε) log(ε n)) 1-Pass (1+ε)-Approximation Lower Bound
+#check @dec3Count_append_query
+#check @halfShiftBlock_invCount
+#check @halfShiftBlock_dec3Count
+#check @blockStream_dec3_zero
+#check @blockStream_query
+#check @geoSpec_tail_lt
+#check @approx_3dec_deterministic_lower_bound
+#check @approx3DecToAugIndex
+#check @approx_3dec_randomized_lower_bound
+
 -- Axiom Audit (every headline declaration)
 #print axioms invCount_disjointness_exact
 #print axioms disjoint_iff_invCount_identity
@@ -89,3 +112,22 @@ open CCReport
 #print axioms k3Count_not_metric
 #print axioms k3Count_le_n_mul_kendallTau
 #print axioms no_multiplicative_bound_K_by_K3
+#print axioms permK3_le_n_sub_two_mul_kendallTau
+#print axioms permK3_le_n_sub_two_mul_footrule
+#print axioms rhoNear_k3_zero
+#print axioms rhoPerm_k3
+#print axioms rhoPerm_kendallTau_near
+#print axioms rhoPerm_footrule_near
+#print axioms sigmaPerm_k3_eq_one
+#print axioms sigmaPerm_footrule_lower_bound
+#print axioms sigmaPerm_kendallTau_lower_bound
+#print axioms no_diaconis_graham_for_k3
+#print axioms dec3Count_append_query
+#print axioms halfShiftBlock_invCount
+#print axioms halfShiftBlock_dec3Count
+#print axioms blockStream_dec3_zero
+#print axioms blockStream_query
+#print axioms geoSpec_tail_lt
+#print axioms approx_3dec_deterministic_lower_bound
+#print axioms approx3DecToAugIndex
+#print axioms approx_3dec_randomized_lower_bound
