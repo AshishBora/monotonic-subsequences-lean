@@ -80,6 +80,19 @@ open CCReport
 #check @approx3DecToAugIndex
 #check @approx_3dec_randomized_lower_bound
 
+-- Cross-Area Bridge: Exact k-Chain Supersaturation, RSK Tail Mass, and Phase Transition
+#check @sum_binom_ge_bal
+#check @chain_partition_binom_ge_phi
+#check @decCount_ge_sum_binom_of_dec_coloring
+#check @turan_patience_supersaturation
+#check @linear_removal_lemma
+#check @greene_kleitman_chain_supersaturation
+#check @blockBalancedStream_length
+#check @blockBalancedStream_nodup
+#check @blockBalancedStream_decCount
+#check @phi_phase_transition_linear
+#check @phi_phase_transition_strict
+
 -- Axiom Audit (every headline declaration)
 #print axioms invCount_disjointness_exact
 #print axioms disjoint_iff_invCount_identity
@@ -131,3 +144,14 @@ open CCReport
 #print axioms approx_3dec_deterministic_lower_bound
 #print axioms approx3DecToAugIndex
 #print axioms approx_3dec_randomized_lower_bound
+#print axioms sum_binom_ge_bal
+#print axioms chain_partition_binom_ge_phi
+#print axioms decCount_ge_sum_binom_of_dec_coloring
+#print axioms turan_patience_supersaturation
+#print axioms linear_removal_lemma
+#print axioms greene_kleitman_chain_supersaturation
+#print axioms blockBalancedStream_length
+#print axioms blockBalancedStream_nodup
+#print axioms blockBalancedStream_decCount
+#print axioms phi_phase_transition_linear
+#print axioms phi_phase_transition_strict

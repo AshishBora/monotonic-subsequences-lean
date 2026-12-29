@@ -48,6 +48,12 @@ All proofs compile with **0 errors, 0 warnings, 0 `sorry`s**, and **standard axi
 | **New (Track 2)**: Block-stream query identity & exact geometric tail bound | `dec3Count_append_query`, `blockStream_dec3_zero`, `blockStream_query`, `geoSpec_tail_lt` | `CCReport/ApproxLowerBound.lean` | Unconditional |
 | **New (Track 2)**: Deterministic 1-pass $`(1+\frac{1}{2B})`$-approx lower bound $`M \ge B \cdot L = \Omega(\frac{1}{\epsilon}\log(\epsilon n))`$ | `approx_3dec_deterministic_lower_bound` | `CCReport/ApproxLowerBound.lean` | Unconditional |
 | **New (Track 2)**: 1-way Augmented Index reduction & randomized $`\Omega(\frac{1}{\epsilon}\log(\epsilon n))`$ bound | `approx3DecToAugIndex`, `approx_3dec_randomized_lower_bound` | `CCReport/ApproxLowerBound.lean` | Bridge: 1-way AugIndex |
+| **New (Cross-Area)**: Discrete convexity & exact block minimization $`\sum \binom{b_i}{k} \ge \mathrm{bal}(N,k,q)`$, $`\ge \Phi(n,k,L)`$ | `sum_binom_ge_bal`, `chain_partition_binom_ge_phi` | `CCReport/Supersaturation.lean` | Unconditional |
+| **New (Cross-Area, Thm A)**: Generalized Turán–Patience supersaturation $`\mathrm{dec}_k(S) \ge \mathrm{bal}(n,k,L_1)`$ (all $`k \ge 2`$) | `turan_patience_supersaturation` | `CCReport/Supersaturation.lean` | Unconditional |
+| **New (Cross-Area, Thm B)**: Linear removal lemma / RSK tail mass bound $`R_k(S) = n - \mathrm{LIS}_{k-1}(S) \le \mathrm{dec}_k(S)`$ | `linear_removal_lemma` | `CCReport/Supersaturation.lean` | Unconditional |
+| **New (Cross-Area, Thm C1)**: Greene–Kleitman chain-partition supersaturation $`\mathrm{dec}_k(S) \ge \Phi(n,k,L)`$ | `greene_kleitman_chain_supersaturation` | `CCReport/Supersaturation.lean` | Unconditional |
+| **New (Cross-Area, Thm C2)**: Explicit block-balanced extremal stream $`\beta_{n,k,L}`$ achieving $`\mathrm{dec}_k = \Phi(n,k,L)`$ | `blockBalancedStream_length`, `blockBalancedStream_nodup`, `blockBalancedStream_decCount` | `CCReport/Supersaturation.lean` | Unconditional |
+| **New (Cross-Area, Thm D)**: Exact phase transition at $`r = \lfloor n/k \rfloor`$ ($`\Phi(n,k,n-r) = r \iff r \le \lfloor n/k \rfloor`$) | `phi_phase_transition_linear`, `phi_phase_transition_strict` | `CCReport/Supersaturation.lean` | Unconditional |
 
 ## Mathematical Audit Findings (Repaired in Lean & Patched Report)
 
